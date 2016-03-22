@@ -23,13 +23,13 @@
 #### Preparations
 
 If your game is a .3ds/.cci, then just run `ncchinfo_gen_exefs.py` on it.
-```
+```bash
 python ncchinfo_gen_exefs.py game.3ds
 ```
 It should generate a file named `ncchinfo.bin`. If the script only prints "Done!" or the `ncchinfo.bin` size is 16 bytes, then your rom may not be valid.
 
 If your game is a .cia, then you will have to extract the contents out of the CIA and then run `ncchinfo_gen_exefs.py` on the main content.
-```
+```bash
 ctrtool --contents=contents game.cia
 ```
 This should create files starting with the same name specified in the `--contents` argument, if so, run `ncchinfo_gen_exefs.py` on `contents.0000.xxxxxxxx` (replace `xxxxxxxx` with the value in the filename).
@@ -49,7 +49,7 @@ Start Decrypt9 using one of the various entry points, then go to "Game Decryptor
 If it fails, then there's something wrong with your CIA.
 
 But if it's successful, then, since you have decrypted everything, you might as well extract the contents and the exefs.
-```
+```bash
 ctrtool --contents=contents game.cia
 ctrtool --exefsdir=exefs --decompresscode contents.0000.xxxxxxxx
 ```
@@ -66,7 +66,7 @@ Start Decrypt9 from whatever entrypoint on your 3DS, go to Game Decryptor Option
 If it fails, then there's something wrong with your CIA.
 
 But if it's successful, then extract the contents from the CIA and run `ncchinfo_gen_exefs.py` again.
-```
+```bash
 ctrtool --contents=contents game.cia
 python ncchinfo_gen_exefs.py contents.0000.xxxxxxxx
 ```
@@ -83,16 +83,16 @@ The XORpads will be placed inside `/Decrypt9` in the SD card.
 #### Applying the XORpads on the exefs
 
 With the xorpads you can now start decrypting the rom exefs. If your rom is a .3ds, you will have to extract the main partition. This can be done by running `3dstool` (if you have a .cia you can skip this command).
-```
+```bash
 3dstool -xvt0f cci 0.cxi rom.3ds
 ```
 This will extract the main partition to `0.cxi`, if you're working with a .cia you already have extracted the main content previously (`contents.0000.xxxxxxxx`) and you will have to replace `0.cxi` with that file on the next command. Now it's time to get the actual decrypted exefs with `3dstool` using the xorpads, so you may want to move them to the same directory as the rom.
 If you only have one xorpad (`.Main.exefs_norm.xorpad`) run `3dstool` like this:
-```
+```bash
 3dstool -xvtf cxi 0.cxi --exefs exefs.bin --exefs-xor 000400000XXXXX00.Main.exefs_norm.xorpad
 ```
 If you have two xorpads (`.Main.exefs_norm.xorpad` and `.Main.exefs_7x.xorpad`), add the `--exefs-top-xor` argument for `exefs_7x`:
-```
+```bash
 3dstool -xvtf cxi 0.cxi --exefs exefs.bin --exefs-xor 000400000XXXXX00.Main.exefs_norm.xorpad --exefs-top-xor 000400000XXXXX00.Main.exefs_7x.xorpad
 ```
 (Replace the crosses with the title id.)
@@ -101,12 +101,12 @@ If no mistakes were made or nothing failed, you should now have a decrypted `exe
 ### Extract code.bin and generate XML
 
 Now this is the easy part, extract and decompress the `code.bin` can be done by running `ctrtool`:
-```
+```bash
 ctrtool -t exefs --exefsdir=exefs --decompresscode exefs.bin
 ```
 This should create a directory named exefs with the decompressed `code.bin` in it.
 Now it's time to generate the XML by running smealum's `96crypto_dbgen.py` script.
-```
+```bash
 python 96crypto_dbgen.py exefs/code.bin > 000400000XXXXX00.xml
 ```
 (Replace the crosses with actual title id.)
@@ -117,11 +117,11 @@ Place the XML on `/mmap` on root of the SD card, and the game should now work pr
 ### Add to the repository
 
 To add your newly generated XML to this repository, add the game title to the first line of the XML, like this:
-```
+```xml
 <!-- Name of Game (Region) -->
 ```
 For example, if the game was "Animal Crossing: Happy Home Designer" for the USA version, it would look like this:
-```
+```xml
 <!-- Animal Crossing: Happy Home Designer (USA) -->
 ```
 If you don't how to make a pull request, there a lot of documentation on [GitHub help page](https://help.github.com/) which may help you.
