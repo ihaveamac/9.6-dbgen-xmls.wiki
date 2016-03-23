@@ -9,7 +9,7 @@
 - A rom of the game that uses 9.6 encryption
  - [List of games with their respective seeds and title IDs](http://pastebin.com/zNM8zYwa)
  - Patched games/rom hacks may have a modified `code.bin` so they are not a good base to start on, the original game should always be used.
-- [This modified script](https://github.com/ihaveamac/3DS-rom-stuff/blob/master/ncchinfo_gen_exefs.py) of `ncchinfo_gen.py` that only generates ExeFS XORpads
+- [This modified script](https://github.com/ihaveamac/3DS-rom-stuff/blob/master/ncchinfo_gen/ncchinfo_gen_exefs.py) of `ncchinfo_gen.py` that only generates ExeFS XORpads
 - smealum's [`96crypto_dbgen.py`](https://github.com/smealum/ninjhax2.x/blob/master/scripts/96crypto_dbgen.py) script to generate the XMLs
 - Certain key files (these files can not be linked here, you'll have to search for them, and the size of them should be exactly 16 bytes):
  - `slot0x25keyX.bin` (SHA-256: 7e878dde92938e4c717dd53d1ea35a75633f5130d8cfd7c76c8f4a8fb87050cd) (only needed when decrypting Secure2 if your 3DS is below version 7.0 or if you're using arm9loaderhax)
