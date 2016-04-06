@@ -7,7 +7,7 @@
 - [Decrypt9 by Archshift](https://github.com/archshift/Decrypt9), [Decrypt9WIP by d0k3](https://github.com/d0k3/Decrypt9) or [Decrypt9UI by Shadowtrance](https://github.com/shadowtrance/Decrypt9)
 - [3dstool](https://github.com/dnasdw/3dstool) and [ctrtool](https://github.com/profi200/Project_CTR)
 - A rom of the game that uses 9.6 encryption
- - [List of games with their respective seeds and title IDs](http://pastebin.com/zNM8zYwa)
+ - [List of games and title IDs that use seed crypto](https://github.com/ihaveamac/9.6-dbgen-xmls/wiki/SeedDB-list)
  - Patched games/rom hacks may have a modified `code.bin` so they are not a good base to start on, the original game should always be used.
 - [This modified script](https://github.com/ihaveamac/3DS-rom-tools/blob/master/ncchinfo_gen/ncchinfo_gen_exh.py) of `ncchinfo_gen.py` that only generates ExeFS XORpads
  - It will also generate ExHeader XORpads, however they are not used in this guide.
@@ -16,7 +16,8 @@
  - `slot0x25keyX.bin` (SHA-256: 7e878dde92938e4c717dd53d1ea35a75633f5130d8cfd7c76c8f4a8fb87050cd) (only needed when decrypting Secure2 if your 3DS is below version 7.0 or if you're using arm9loaderhax)
  - `slot0x18keyX.bin` (SHA-256: 76c76b655db85219c5d35d517ffaf7a43ebad66e31fbdd5743925937a893ccfc) (only needed when decrypting Secure3 on certain New3DS exclusive titles if you're using a Old3DS or if you're using arm9loaderhax)
  - `slot0x1BkeyX.bin` (SHA-256: 9a201e7c3737f3722e5b578d11837f197ca65bf52625b2690693e4165352c6bb) (only needed when decrypting Secure4 on certain New3DS exclusive titles on any console)
-- `seeddb.bin` with the seed of the game (only needed if the rom came from the eShop and isn't cryptofixed)
+- [`seeddb.bin`](https://github.com/ihaveamac/9.6-dbgen-xmls/blob/seeddb/seeddb.bin) (only needed if the rom came from the eShop and isn't crypto fixed)
+ - [List of games and title IDs that use seed crypto](https://github.com/ihaveamac/9.6-dbgen-xmls/wiki/SeedDB-list)
 - A basic knowledge on how to use the terminal/command line
 
 ### Decrypting the rom
