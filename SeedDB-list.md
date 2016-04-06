@@ -1,4 +1,4 @@
-This is based on [this Pastebin file](http://pastebin.com/zNM8zYwa). This does not contain every seed.
+This is based on [this Pastebin file](http://pastebin.com/zNM8zYwa). This does not contain new seeds of very-new games.
 
 [Download a `seeddb.bin` based on the contents below](https://github.com/ihaveamac/9.6-dbgen-xmls/raw/seeddb/seeddb.bin) (as of 6 April 2016)
 
