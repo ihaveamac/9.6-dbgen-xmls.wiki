@@ -4,8 +4,8 @@ This is based on [this Pastebin file](http://pastebin.com/zNM8zYwa). This does n
 
 You may need to add extra seeds by installing a game and visiting its page in the eShop. Note that this only works for in-region games.
 
-Game | Title ID | Seed
---- | --- | ---
+Game | Title ID
+--- | ---
 スーパーマリオワールド | 000400000F700D00
 スーパードンキーコング | 000400000F701A00
 F-ZERO | 000400000F701800
