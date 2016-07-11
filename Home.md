@@ -7,18 +7,18 @@
 - [Decrypt9 by Archshift](https://github.com/archshift/Decrypt9), [Decrypt9WIP by d0k3](https://github.com/d0k3/Decrypt9) or [Decrypt9UI by Shadowtrance](https://github.com/shadowtrance/Decrypt9)
 - [3dstool](https://github.com/dnasdw/3dstool) and [ctrtool](https://github.com/profi200/Project_CTR)
 - A rom of the game that uses 9.6 encryption
- - [List of games and title IDs that use seed crypto](https://github.com/ihaveamac/3DS-rom-tools/wiki/SeedDB-list)
- - Patched games/rom hacks may have a modified `code.bin` so they are not a good base to start on, the original game should always be used.
+    - [List of games and title IDs that use seed crypto](https://github.com/ihaveamac/3DS-rom-tools/wiki/SeedDB-list)
+    - Patched games/rom hacks may have a modified `code.bin` so they are not a good base to start on, the original game should always be used.
 - [This modified script](https://github.com/ihaveamac/3DS-rom-tools/blob/master/ncchinfo_gen/ncchinfo_gen_exh.py) of `ncchinfo_gen.py` that only generates ExeFS XORpads
- - It will also generate ExHeader XORpads, however they are not used in this guide.
+    - It will also generate ExHeader XORpads, however they are not used in this guide.
 - smealum's [`96crypto_dbgen.py`](https://github.com/smealum/ninjhax2.x/blob/master/scripts/96crypto_dbgen.py) script to generate the XMLs
 - Certain key files (these files can not be linked here, you'll have to search for them, and the size of them should be exactly 16 bytes):
- - `slot0x25keyX.bin` for Old3DS titles
-  - SHA-256: 7e878dde92938e4c717dd53d1ea35a75633f5130d8cfd7c76c8f4a8fb87050cd
- - `slot0x1BkeyX.bin` for New3DS titles
-  - SHA-256: 9a201e7c3737f3722e5b578d11837f197ca65bf52625b2690693e4165352c6bb
+    - `slot0x25keyX.bin` for Old3DS titles
+        - SHA-256: 7e878dde92938e4c717dd53d1ea35a75633f5130d8cfd7c76c8f4a8fb87050cd
+    - `slot0x1BkeyX.bin` for New3DS titles
+        - SHA-256: 9a201e7c3737f3722e5b578d11837f197ca65bf52625b2690693e4165352c6bb
 - [`seeddb.bin`](https://github.com/ihaveamac/3DS-rom-tools/raw/master/seeddb/seeddb.bin) (only needed if the rom came from the eShop and isn't crypto fixed)
- - [List of games and title IDs that use seed crypto](https://github.com/ihaveamac/3DS-rom-tools/wiki/SeedDB-list)
+    - [List of games and title IDs that use seed crypto](https://github.com/ihaveamac/3DS-rom-tools/wiki/SeedDB-list)
 - A basic knowledge on how to use the terminal/command line
 
 ### Decrypting the rom
